@@ -16,4 +16,14 @@ if (!existsSync("/output")) {
   mkdirSync("/output", { recursive: true });
 }
 writeFileSync("/output/entry.txt", text, "utf8");
+
+const { readFileSync } = await import("node:fs");
+const written = readFileSync("/output/entry.txt", "utf8");
+const writtenCount = [...written].length;
+if (written !== text || writtenCount < 1 || writtenCount > 1000) {
+  throw new Error(
+    `entry.txt verification failed: ${writtenCount} code points, matches picked text: ${written === text}`,
+  );
+}
+
 console.log(`wrote /output/entry.txt (${count} code points)`);
